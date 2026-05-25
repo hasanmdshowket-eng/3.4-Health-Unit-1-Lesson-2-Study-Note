@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 • Lesson 2 : Ages and Development</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for visuals and icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        academic: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            gold: '#b45309',
+                            crimson: '#881337'
+                        }
+                    },
+                    fontFamily: {
+                        'serif': ['"Times New Roman"', 'Times', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+        }
+        /* Springer Nature Format Simulation */
+        .springer-doc {
+            font-family: "Times New Roman", Times, serif;
+            text-align: justify;
+            font-size: 12pt; /* Slightly larger than 10pt for web readability, but mimics print */
+            line-height: 1.6;
+        }
+        .a4-page {
+            max-width: 21cm;
+            min-height: 29.7cm;
+            margin: 2rem auto;
+            background: white;
+            padding: 2.5cm;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+        @media (max-width: 768px) {
+            .a4-page {
+                padding: 1.5rem;
+                margin: 1rem;
+                min-height: auto;
+            }
+        }
+        .thai-text {
+            color: #475569;
+            font-size: 0.95em;
+        }
+        .timer-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+        }
+        .section-header {
+            border-bottom: 2px solid #881337;
+            color: #881337;
+            padding-bottom: 0.25rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+        }
+        /* Hide sections initially for flow */
+        #quiz-section { display: none; }
+        #results-section { display: none; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <nav class="timer-sticky bg-academic-900 text-white shadow-lg border-b-4 border-academic-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-graduation-cap text-2xl text-academic-gold"></i>
+                    <span class="font-bold text-lg hidden sm:block">Health Education (Grade 9)</span>
+                </div>
+                <div id="reading-timer-container" class="flex items-center space-x-4">
+                    <span class="text-sm">Reading Activity:</span>
+                    <span id="reading-time" class="font-mono text-xl font-bold text-academic-gold">15:00</span>
+                    <button id="start-reading-btn" class="bg-academic-gold hover:bg-yellow-600 text-white px-4 py-1 rounded text-sm font-semibold transition">Start Reading</button>
+                </div>
+                <div id="quiz-timer-container" class="hidden flex items-center space-x-4">
+                    <span class="text-sm">Quiz Time Remaining:</span>
+                    <span id="quiz-time" class="font-mono text-xl font-bold text-red-400">10:00</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="reading-section" class="pb-12 transition-all duration-500">
+        <div class="a4-page springer-doc">
+            
+            <!-- Document Header -->
+            <div class="text-center mb-8 border-b-4 border-double border-slate-300 pb-6">
+                <h1 class="text-2xl font-bold text-academic-crimson mb-2">UNIT 1 • LESSON 2 : AGES AND DEVELOPMENT</h1>
+                <h2 class="text-xl font-semibold text-slate-600 mb-4 thai-text">หน่วยที่ 1 บทที่ 2 : วัยและพัฒนาการ</h2>
+                
+                <table class="w-full text-left mt-4 border-collapse text-sm">
+                    <tr>
+                        <td class="border p-2 font-bold bg-slate-50 w-1/4">Subject / วิชา</td>
+                        <td class="border p-2">Health Education (สุขศึกษา) — Grade 9 / ม.3 (Bilingual EN-TH)</td>
+                    </tr>
+                    <tr>
+                        <td class="border p-2 font-bold bg-slate-50">Lesson Aim / จุดประสงค์</td>
+                        <td class="border p-2">To understand human growth and development across all life stages. <br><span class="thai-text">เพื่อเข้าใจการเจริญเติบโตและพัฒนาการของมนุษย์ในทุกช่วงวัย</span></td>
+                    </tr>
+                    <tr>
+                        <td class="border p-2 font-bold bg-slate-50">Format</td>
+                        <td class="border p-2 italic text-slate-500">Springer Nature Format • Times New Roman • Justified • Numbered Sections</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 1. Overview -->
+            <div class="mb-8">
+                <h3 class="section-header">1. OVERVIEW <span class="text-sm text-slate-500 font-normal ml-2">/ ภาพรวม</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p>Human growth and development occur across distinct life stages. Each stage shows unique physical, mental, emotional, social, and intellectual changes. Understanding these stages helps us support healthy development and adapt to the challenges of each age.</p>
+                    </div>
+                    <div class="thai-text border-l-2 border-slate-200 pl-4">
+                        <p>การเจริญเติบโตและพัฒนาการของมนุษย์เกิดขึ้นในแต่ละช่วงวัยที่แตกต่างกัน แต่ละวัยมีการเปลี่ยนแปลงทางร่างกาย จิตใจ อารมณ์ สังคม และสติปัญญาที่เป็นเอกลักษณ์ การเข้าใจช่วงวัยเหล่านี้ช่วยให้เราสนับสนุนการพัฒนาที่ดีต่อสุขภาพและปรับตัวกับความท้าทายในแต่ละวัยได้</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Life Stages Timeline -->
+            <div class="mb-8">
+                <h3 class="section-header">2. LIFE STAGES TIMELINE <span class="text-sm text-slate-500 font-normal ml-2">/ ลำดับช่วงวัยของชีวิต</span></h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-300 shadow-sm text-center">
+                        <thead>
+                            <tr class="bg-academic-crimson text-white">
+                                <th class="border border-slate-300 p-3 font-semibold"><i class="fa-solid fa-timeline mr-2"></i>Stage</th>
+                                <th class="border border-slate-300 p-3 font-semibold">ช่วงวัย</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="border border-slate-300 p-2 font-bold text-academic-800"><i class="fa-solid fa-baby mr-2 text-blue-500"></i>Infancy (0–2 years)</td>
+                                <td class="border border-slate-300 p-2 thai-text">วัยทารก (0–2 ปี)</td>
+                            </tr>
+                            <tr class="bg-slate-50 hover:bg-slate-100 transition">
+                                <td class="border border-slate-300 p-2 font-bold text-academic-800"><i class="fa-solid fa-child mr-2 text-green-500"></i>Preschool (3–6 years)</td>
+                                <td class="border border-slate-300 p-2 thai-text">วัยก่อนเรียน (3–6 ปี)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="border border-slate-300 p-2 font-bold text-academic-800"><i class="fa-solid fa-child-reaching mr-2 text-yellow-500"></i>School Age (7–12 years)</td>
+                                <td class="border border-slate-300 p-2 thai-text">วัยเรียน (7–12 ปี)</td>
+                            </tr>
+                            <tr class="bg-slate-50 hover:bg-slate-100 transition">
+                                <td class="border border-slate-300 p-2 font-bold text-academic-800"><i class="fa-solid fa-user-graduate mr-2 text-purple-500"></i>Adolescence (13–19 years)</td>
+                                <td class="border border-slate-300 p-2 thai-text">วัยรุ่น (13–19 ปี)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="border border-slate-300 p-2 font-bold text-academic-800"><i class="fa-solid fa-user-tie mr-2 text-slate-600"></i>Adulthood (20–59 years)</td>
+                                <td class="border border-slate-300 p-2 thai-text">วัยผู้ใหญ่ (20–59 ปี)</td>
+                            </tr>
+                            <tr class="bg-slate-50 hover:bg-slate-100 transition">
+                                <td class="border border-slate-300 p-2 font-bold text-academic-800"><i class="fa-solid fa-person-cane mr-2 text-slate-400"></i>Old Age (60+ years)</td>
+                                <td class="border border-slate-300 p-2 thai-text">วัยสูงอายุ (60 ปีขึ้นไป)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3.A INFANCY -->
+            <div class="mb-6 bg-blue-50/50 p-4 rounded border-l-4 border-blue-400">
+                <h3 class="font-bold text-lg text-blue-900 mb-2">3.A INFANCY (0–2 YEARS) <span class="text-sm font-normal text-blue-700 ml-2">/ วัยทารก (0–2 ปี)</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p><strong>Physical:</strong> Rapid growth; weight quadruples by age 2; brain ~75% developed; motor milestones from crawling to walking and self-feeding.</p>
+                        <p class="mt-2"><strong>Mental/Emotional:</strong> Basic emotions (calm, excitement, anger, fear); gradual recognition of complex emotions.</p>
+                        <p class="mt-2"><strong>Social/Intellectual:</strong> Attachment to caregivers, eye contact, babbling, imitation, recognizes familiar faces and voices, uses simple words.</p>
+                    </div>
+                    <div class="thai-text border-l border-blue-200 pl-4">
+                        <p><strong>ร่างกาย:</strong> เติบโตอย่างรวดเร็ว น้ำหนักเพิ่มเป็น 4 เท่าเมื่ออายุ 2 ปี สมองพัฒนาประมาณ 75% เริ่มจากการคลาน ยืน เดิน วิ่ง และกินเองได้</p>
+                        <p class="mt-2"><strong>จิตใจ/อารมณ์:</strong> มีอารมณ์พื้นฐาน เช่น สงบ ตื่นเต้น โกรธ กลัว เริ่มรับรู้อารมณ์ที่ซับซ้อนขึ้น</p>
+                        <p class="mt-2"><strong>สังคม/สติปัญญา:</strong> ผูกพันกับผู้ดูแล สบตา อ้อแอ้ เลียนแบบ จำใบหน้าและเสียงที่คุ้นเคย พูดคำง่ายๆ ได้</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.B PRESCHOOL -->
+            <div class="mb-6 bg-green-50/50 p-4 rounded border-l-4 border-green-400">
+                <h3 class="font-bold text-lg text-green-900 mb-2">3.B PRESCHOOL (3–6 YEARS) <span class="text-sm font-normal text-green-700 ml-2">/ วัยก่อนเรียน (3–6 ปี)</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p><strong>Physical:</strong> Growth slows; coordination improves—jumping, climbing, tricycle, dressing, self-feeding.</p>
+                        <p class="mt-2"><strong>Mental/Emotional:</strong> Strong reactions (tantrums, jealousy); fear of darkness; needs attention.</p>
+                        <p class="mt-2"><strong>Social/Intellectual:</strong> Independence grows; group play; counts, draws, recognizes left/right, enjoys picture books.</p>
+                    </div>
+                    <div class="thai-text border-l border-green-200 pl-4">
+                        <p><strong>ร่างกาย:</strong> การเจริญเติบโตช้าลง การประสานงานดีขึ้น เช่น กระโดด ปีน ขี่จักรยานสามล้อ แต่งตัว กินเอง</p>
+                        <p class="mt-2"><strong>จิตใจ/อารมณ์:</strong> ตอบสนองรุนแรง เช่น โวยวาย หึงหวง กลัวความมืด ต้องการความสนใจ</p>
+                        <p class="mt-2"><strong>สังคม/สติปัญญา:</strong> เริ่มเป็นอิสระ เล่นเป็นกลุ่ม นับเลข วาดรูป รู้ซ้าย-ขวา ชอบหนังสือภาพ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.C SCHOOL AGE -->
+            <div class="mb-6 bg-yellow-50/50 p-4 rounded border-l-4 border-yellow-400">
+                <h3 class="font-bold text-lg text-yellow-900 mb-2">3.C SCHOOL AGE (7–12 YEARS) <span class="text-sm font-normal text-yellow-700 ml-2">/ วัยเรียน (7–12 ปี)</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p><strong>Physical:</strong> Steady growth; muscle development; permanent teeth replace primary teeth.</p>
+                        <p class="mt-2"><strong>Mental/Emotional:</strong> Range of emotions; risk of stress if suppressed.</p>
+                        <p class="mt-2"><strong>Social/Intellectual:</strong> Peer relationships important; focus on learning, creativity, adapting to school.</p>
+                    </div>
+                    <div class="thai-text border-l border-yellow-200 pl-4">
+                        <p><strong>ร่างกาย:</strong> เติบโตสม่ำเสมอ กล้ามเนื้อพัฒนา ฟันแท้ขึ้นแทนฟันน้ำนม</p>
+                        <p class="mt-2"><strong>จิตใจ/อารมณ์:</strong> มีอารมณ์หลากหลาย เสี่ยงเครียดหากเก็บกด</p>
+                        <p class="mt-2"><strong>สังคม/สติปัญญา:</strong> เพื่อนสำคัญ มุ่งเน้นการเรียนรู้ ความคิดสร้างสรรค์ และการปรับตัวที่โรงเรียน</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.D ADOLESCENCE -->
+            <div class="mb-6 bg-purple-50/50 p-4 rounded border-l-4 border-purple-400 relative overflow-hidden shadow-inner">
+                <div class="absolute top-0 right-0 bg-purple-600 text-white text-xs px-3 py-1 rounded-bl-lg font-sans font-bold shadow"><i class="fa-solid fa-star text-yellow-300 mr-1"></i> THIS IS YOU</div>
+                <h3 class="font-bold text-lg text-purple-900 mb-2 mt-2">3.D ADOLESCENCE (13–19 YEARS) <span class="text-sm font-normal text-purple-700 ml-2">/ วัยรุ่น (13–19 ปี)</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm relative z-10">
+                    <div>
+                        <p><strong>Physical:</strong> Puberty—rapid height/weight changes; hormones; sexual maturity begins.</p>
+                        <p class="mt-2"><strong>Mental/Emotional:</strong> Mood swings ('storm and stress'); search for identity and independence.</p>
+                        <p class="mt-2"><strong>Social/Intellectual:</strong> Strong peer influence; group loyalty; imitation of idols; desire for acceptance.</p>
+                    </div>
+                    <div class="thai-text border-l border-purple-200 pl-4">
+                        <p><strong>ร่างกาย:</strong> เข้าสู่วัยเจริญพันธุ์ ส่วนสูงและน้ำหนักเปลี่ยนเร็ว ฮอร์โมนเปลี่ยน เริ่มเข้าสู่วุฒิภาวะทางเพศ</p>
+                        <p class="mt-2"><strong>จิตใจ/อารมณ์:</strong> อารมณ์แปรปรวน ค้นหาตัวตนและความเป็นอิสระ</p>
+                        <p class="mt-2"><strong>สังคม/สติปัญญา:</strong> เพื่อนมีอิทธิพลสูง จงรักภักดีต่อกลุ่ม เลียนแบบไอดอล ต้องการการยอมรับ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.E ADULTHOOD -->
+            <div class="mb-6 bg-slate-100 p-4 rounded border-l-4 border-slate-400">
+                <h3 class="font-bold text-lg text-slate-900 mb-2">3.E ADULTHOOD (20–59 YEARS) <span class="text-sm font-normal text-slate-700 ml-2">/ วัยผู้ใหญ่ (20–59 ปี)</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p><strong>Physical:</strong> Fully grown; stable health; aging begins late in stage.</p>
+                        <p class="mt-2"><strong>Mental/Emotional:</strong> Emotional stability and maturity; possible midlife crisis.</p>
+                        <p class="mt-2"><strong>Social/Intellectual:</strong> Family and work responsibilities; problem-solving; adapting to life changes.</p>
+                    </div>
+                    <div class="thai-text border-l border-slate-300 pl-4">
+                        <p><strong>ร่างกาย:</strong> เติบโตเต็มที่ สุขภาพมั่นคง เริ่มมีสัญญาณชราในช่วงปลาย</p>
+                        <p class="mt-2"><strong>จิตใจ/อารมณ์:</strong> อารมณ์มั่นคง เป็นผู้ใหญ่ อาจมีวิกฤตวัยกลางคน</p>
+                        <p class="mt-2"><strong>สังคม/สติปัญญา:</strong> รับผิดชอบครอบครัวและงาน แก้ปัญหา ปรับตัวต่อการเปลี่ยนแปลง</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.F OLD AGE -->
+            <div class="mb-8 bg-stone-100 p-4 rounded border-l-4 border-stone-400">
+                <h3 class="font-bold text-lg text-stone-900 mb-2">3.F OLD AGE (60+ YEARS) <span class="text-sm font-normal text-stone-700 ml-2">/ วัยสูงอายุ (60 ปีขึ้นไป)</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p><strong>Physical:</strong> Body systems decline; frailty; sensory loss; slower movement; higher illness risk.</p>
+                        <p class="mt-2"><strong>Mental/Emotional:</strong> Loneliness; nostalgia; memory changes; reflection on life.</p>
+                        <p class="mt-2"><strong>Social/Intellectual:</strong> Focus on family and wisdom; adapts to aging and new social roles.</p>
+                    </div>
+                    <div class="thai-text border-l border-stone-300 pl-4">
+                        <p><strong>ร่างกาย:</strong> ระบบร่างกายเสื่อม อ่อนแอ ประสาทสัมผัสลดลง เคลื่อนไหวช้า เสี่ยงเจ็บป่วยมากขึ้น</p>
+                        <p class="mt-2"><strong>จิตใจ/อารมณ์:</strong> เหงา คิดถึงอดีต ความจำเปลี่ยนแปลง ทบทวนชีวิต</p>
+                        <p class="mt-2"><strong>สังคม/สติปัญญา:</strong> มุ่งเน้นครอบครัวและภูมิปัญญา ปรับตัวกับวัยที่เปลี่ยนไป</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Key Takeaways -->
+            <div class="mb-4">
+                <h3 class="section-header">4. KEY TAKEAWAYS <span class="text-sm text-slate-500 font-normal ml-2">/ ประเด็นสำคัญ</span></h3>
+                <ul class="list-none space-y-3 bg-academic-50 p-6 rounded-lg border border-slate-200 shadow-sm">
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-check-circle text-green-600 mt-1 mr-3"></i>
+                        <div>
+                            <p class="font-semibold text-slate-800">Development is a lifelong journey with unique changes at each stage.</p>
+                            <p class="thai-text mt-1">พัฒนาการเป็นการเดินทางตลอดชีวิต โดยมีการเปลี่ยนแปลงเฉพาะในแต่ละวัย</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-check-circle text-green-600 mt-1 mr-3"></i>
+                        <div>
+                            <p class="font-semibold text-slate-800">Physical, mental, emotional, social, and intellectual health are deeply connected.</p>
+                            <p class="thai-text mt-1">สุขภาพกาย จิตใจ อารมณ์ สังคม และสติปัญญา เชื่อมโยงกันอย่างลึกซึ้ง</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-check-circle text-green-600 mt-1 mr-3"></i>
+                        <div>
+                            <p class="font-semibold text-slate-800">Healthy habits and supportive environments help everyone thrive.</p>
+                            <p class="thai-text mt-1">พฤติกรรมที่ดีและสิ่งแวดล้อมที่สนับสนุน ช่วยให้ทุกคนเจริญเติบโตได้ดี</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mt-12 text-center">
+                <button id="finish-reading-btn" class="bg-academic-900 hover:bg-academic-800 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105 hidden font-sans">
+                    I Have Finished Reading. Start Quiz <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <main id="quiz-section" class="pb-12 pt-8 font-sans">
+        <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-2xl">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-academic-900">Post-Reading Assessment</h2>
+                <p class="text-slate-500 mt-2">15 Questions • 10 Minutes</p>
+                <p class="text-sm text-red-500 mt-1"><i class="fa-solid fa-clock mr-1"></i> Timer will auto-submit when it reaches 0:00.</p>
+            </div>
+
+            <form id="quiz-form" class="space-y-8">
+                <div id="quiz-container">
+                    <!-- Quiz questions will be dynamically injected here via JS -->
+                </div>
+
+                <div class="text-center pt-8 border-t border-slate-200">
+                    <button type="button" id="submit-quiz-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-10 rounded-full shadow-lg transition text-lg">
+                        Submit Assessment <i class="fa-solid fa-paper-plane ml-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <main id="results-section" class="pb-12 pt-8 font-sans">
+        <div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-2xl text-center">
+            <i class="fa-solid fa-award text-6xl text-yellow-500 mb-4"></i>
+            <h2 class="text-3xl font-bold text-academic-900 mb-2">Assessment Complete!</h2>
+            <div class="bg-slate-50 p-6 rounded-lg mb-6 border border-slate-200">
+                <p class="text-xl">Your Score:</p>
+                <p class="text-5xl font-black text-blue-600 my-2" id="final-score-display">0/15</p>
+                <p class="text-slate-500" id="score-percentage">0%</p>
+            </div>
+            
+            <p class="mb-8 text-slate-600">A detailed grading report is ready for download in Microsoft Word format.</p>
+            
+            <button id="download-report-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded shadow-lg transition flex items-center justify-center mx-auto text-lg">
+                <i class="fa-solid fa-file-word mr-3 text-2xl"></i> Download Grading Report (.doc)
+            </button>
+            <button id="retake-btn" class="mt-4 text-slate-500 underline hover:text-slate-800 transition">Retake Lesson</button>
+        </div>
+    </main>
+
+    <script>
+        // Quiz Data generated from the text
+        const quizData = [
+            {
+                q: "1. How much does an infant's weight typically increase by age 2?",
+                opts: ["Doubles", "Triples", "Quadruples", "Quintuples"],
+                ans: 2
+            },
+            {
+                q: "2. During which stage is the brain approximately 75% developed?",
+                opts: ["Preschool", "Infancy", "School Age", "Adolescence"],
+                ans: 1
+            },
+            {
+                q: "3. In which stage does a child typically fear darkness and need attention?",
+                opts: ["Infancy", "School Age", "Adolescence", "Preschool"],
+                ans: 3
+            },
+            {
+                q: "4. When do permanent teeth usually replace primary teeth?",
+                opts: ["Preschool", "School Age", "Adolescence", "Adulthood"],
+                ans: 1
+            },
+            {
+                q: "5. What is a key mental/emotional characteristic of Adolescence mentioned in the text?",
+                opts: ["Emotional stability", "Mood swings ('storm and stress')", "Nostalgia", "Fear of darkness"],
+                ans: 1
+            },
+            {
+                q: "6. Which stage is marked by a search for identity and independence?",
+                opts: ["Preschool", "Adulthood", "Adolescence", "Old Age"],
+                ans: 2
+            },
+            {
+                q: "7. During which stage might a person experience a 'midlife crisis'?",
+                opts: ["School Age", "Adolescence", "Adulthood", "Old Age"],
+                ans: 2
+            },
+            {
+                q: "8. What is a common physical decline noted in Old Age?",
+                opts: ["Rapid height changes", "Sensory loss", "Muscle development", "Hormone changes"],
+                ans: 1
+            },
+            {
+                q: "9. In which stage does a child begin to count, draw, and recognize left/right?",
+                opts: ["Infancy", "Preschool", "School Age", "Adolescence"],
+                ans: 1
+            },
+            {
+                q: "10. Which stage focuses heavily on adapting to work and family responsibilities?",
+                opts: ["Adolescence", "Adulthood", "Old Age", "School Age"],
+                ans: 1
+            },
+            {
+                q: "11. Nostalgia and reflection on life are common mental/emotional traits of which stage?",
+                opts: ["Adulthood", "Old Age", "Adolescence", "Infancy"],
+                ans: 1
+            },
+            {
+                q: "12. In which stage do hormones change rapidly and sexual maturity begins?",
+                opts: ["School Age", "Adolescence", "Adulthood", "Preschool"],
+                ans: 1
+            },
+            {
+                q: "13. When does peer influence become exceptionally strong, leading to group loyalty and idol imitation?",
+                opts: ["Preschool", "School Age", "Adolescence", "Adulthood"],
+                ans: 2
+            },
+            {
+                q: "14. What age range defines the 'School Age' stage?",
+                opts: ["3–6 years", "7–12 years", "13–19 years", "20–59 years"],
+                ans: 1
+            },
+            {
+                q: "15. Which statement best describes human development according to the Key Takeaways?",
+                opts: ["It stops after adulthood.", "It is solely based on physical changes.", "It is a lifelong journey with unique changes at each stage.", "It is disconnected from mental and social health."],
+                ans: 2
+            }
+        ];
+
+        let readingInterval;
+        let quizInterval;
+        let readingTimeLeft = 15 * 60; // 15 mins
+        let quizTimeLeft = 10 * 60; // 10 mins
+        let userScore = 0;
+        let userAnswers = [];
+
+        // UI Elements
+        const readingTimerDisplay = document.getElementById('reading-time');
+        const quizTimerDisplay = document.getElementById('quiz-time');
+        const startReadingBtn = document.getElementById('start-reading-btn');
+        const finishReadingBtn = document.getElementById('finish-reading-btn');
+        const readingSection = document.getElementById('reading-section');
+        const quizSection = document.getElementById('quiz-section');
+        const resultsSection = document.getElementById('results-section');
+        const readingTimerContainer = document.getElementById('reading-timer-container');
+        const quizTimerContainer = document.getElementById('quiz-timer-container');
+        const quizContainer = document.getElementById('quiz-container');
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        startReadingBtn.addEventListener('click', () => {
+            startReadingBtn.classList.add('hidden');
+            finishReadingBtn.classList.remove('hidden');
+            
+            readingInterval = setInterval(() => {
+                readingTimeLeft--;
+                readingTimerDisplay.textContent = formatTime(readingTimeLeft);
+                
+                if (readingTimeLeft <= 0) {
+                    clearInterval(readingInterval);
+                    readingTimerDisplay.textContent = "00:00";
+                    alert("Reading time is up! Proceed to the quiz.");
+                    startQuiz();
+                }
+            }, 1000);
+        });
+
+        finishReadingBtn.addEventListener('click', () => {
+            if(confirm("Are you sure you want to finish reading and start the 10-minute quiz? You cannot return to the text.")) {
+                clearInterval(readingInterval);
+                startQuiz();
+            }
+        });
+
+        function renderQuiz() {
+            quizContainer.innerHTML = '';
+            quizData.forEach((qObj, index) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = "bg-slate-50 p-6 rounded-lg border border-slate-200 shadow-sm";
+                
+                let optsHtml = '';
+                qObj.opts.forEach((opt, oIndex) => {
+                    optsHtml += `
+                        <label class="flex items-center space-x-3 p-3 mt-2 rounded border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer transition">
+                            <input type="radio" name="q${index}" value="${oIndex}" class="form-radio h-5 w-5 text-academic-900">
+                            <span class="text-slate-800">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                qDiv.innerHTML = `
+                    <h3 class="text-lg font-semibold text-academic-900 mb-4">${qObj.q}</h3>
+                    <div class="space-y-2">
+                        ${optsHtml}
+                    </div>
+                `;
+                quizContainer.appendChild(qDiv);
+            });
+        }
+
+        function startQuiz() {
+            readingSection.style.display = 'none';
+            readingTimerContainer.classList.add('hidden');
+            
+            quizSection.style.display = 'block';
+            quizTimerContainer.classList.remove('hidden');
+            
+            renderQuiz();
+            window.scrollTo(0,0);
+
+            quizInterval = setInterval(() => {
+                quizTimeLeft--;
+                quizTimerDisplay.textContent = formatTime(quizTimeLeft);
+                
+                // Color change warning
+                if(quizTimeLeft <= 60) {
+                    quizTimerDisplay.classList.remove('text-red-400');
+                    quizTimerDisplay.classList.add('text-red-600', 'animate-pulse');
+                }
+
+                if (quizTimeLeft <= 0) {
+                    clearInterval(quizInterval);
+                    quizTimerDisplay.textContent = "00:00";
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function submitQuiz() {
+            clearInterval(quizInterval);
+            userScore = 0;
+            userAnswers = [];
+            
+            quizData.forEach((qObj, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const selectedVal = selected ? parseInt(selected.value) : -1;
+                userAnswers.push(selectedVal);
+                if (selectedVal === qObj.ans) {
+                    userScore++;
+                }
+            });
+
+            // Update Results UI
+            quizSection.style.display = 'none';
+            quizTimerContainer.classList.add('hidden');
+            resultsSection.style.display = 'block';
+            
+            document.getElementById('final-score-display').textContent = `${userScore}/${quizData.length}`;
+            const percentage = ((userScore / quizData.length) * 100).toFixed(0);
+            document.getElementById('score-percentage').textContent = `${percentage}% Accuracy`;
+            window.scrollTo(0,0);
+        }
+
+        document.getElementById('submit-quiz-btn').addEventListener('click', () => {
+            if(confirm("Submit your answers?")) {
+                submitQuiz();
+            }
+        });
+
+        document.getElementById('retake-btn').addEventListener('click', () => {
+            location.reload();
+        });
+
+        document.getElementById('download-report-btn').addEventListener('click', () => {
+            generateWordDocument();
+        });
+
+        function generateWordDocument() {
+            let reportContent = `
+                <div style="font-family: 'Times New Roman', Times, serif; line-height: 1.5; color: #000;">
+                    <div style="text-align: center; border-bottom: 2px solid #881337; padding-bottom: 20px; margin-bottom: 20px;">
+                        <h1 style="color: #881337; margin: 0;">GRADING REPORT</h1>
+                        <h2 style="color: #333; margin: 5px 0;">Unit 1 • Lesson 2 : Ages and Development</h2>
+                        <p style="margin: 5px 0; font-size: 14px;">Health Education — Grade 9</p>
+                        <p style="margin: 5px 0; font-size: 12px; color: #666;">Date: ${new Date().toLocaleString()}</p>
+                    </div>
+                    
+                    <div style="background-color: #f8fafc; padding: 15px; border: 1px solid #cbd5e1; margin-bottom: 20px;">
+                        <h3 style="margin-top: 0; font-size: 18px;">Student Performance</h3>
+                        <p style="font-size: 16px; font-weight: bold;">Final Score: <span style="color: #2563eb;">${userScore} / ${quizData.length}</span> (${((userScore / quizData.length) * 100).toFixed(0)}%)</p>
+                    </div>
+
+                    <h3>Question Breakdown:</h3>
+            `;
+
+            quizData.forEach((qObj, i) => {
+                const userAnsIndex = userAnswers[i];
+                const isCorrect = userAnsIndex === qObj.ans;
+                const userAnswerText = userAnsIndex >= 0 ? qObj.opts[userAnsIndex] : "No Answer Provided";
+                const correctAnswerText = qObj.opts[qObj.ans];
+                
+                const colorCode = isCorrect ? "green" : "red";
+                const statusText = isCorrect ? "Correct" : "Incorrect";
+
+                reportContent += `
+                    <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #ccc;">
+                        <p style="font-weight: bold; margin-bottom: 5px;">${qObj.q}</p>
+                        <p style="margin: 2px 0;"><strong>Your Answer:</strong> <span style="color: ${colorCode};">${userAnswerText}</span></p>
+                        ${!isCorrect ? `<p style="margin: 2px 0;"><strong>Correct Answer:</strong> <span style="color: green;">${correctAnswerText}</span></p>` : ''}
+                        <p style="margin: 2px 0; font-size: 12px; color: ${colorCode};">[${statusText}]</p>
+                    </div>
+                `;
+            });
+
+            reportContent += `
+                    <div style="text-align: center; margin-top: 30px; font-size: 12px; color: #666;">
+                        <p>End of Report generated by Health Education Platform</p>
+                    </div>
+                </div>
+            `;
+
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Grading Report</title></head><body>";
+            const footer = "</body></html>";
+            const sourceHTML = header + reportContent + footer;
+
+            // Use Blob to generate the file to avoid URI length limits
+            const blob = new Blob(['\ufeff', sourceHTML], {
+                type: 'application/msword'
+            });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Ages_and_Development_Grading_Report.doc';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+    </script>
+</body>
+</html>
